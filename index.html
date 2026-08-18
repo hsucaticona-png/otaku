@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otaku</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 20px;
+}
+
+.contenedor {
+    max-width: 420px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.resultado {
+    margin-top: 25px;
+    padding: 18px;
+    background: #eee;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.resultado span {
+    font-size: 28px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>OTAKU</h1>
+
+<label>Onza</label>
+<input type="number" id="onza" value="4035" step="0.01">
+
+<label>Ley (%)</label>
+<input type="number" id="ley" value="8" step="0.01">
+
+<label>Factor</label>
+<input type="number" id="factor" value="0.99" step="0.01">
+
+<div class="resultado">
+    Resultado<br>
+    <span id="resultado">0.000</span>
+</div>
+
+</div>
+
+<script>
+
+function calcular() {
+
+    const onza = parseFloat(document.getElementById("onza").value) || 0;
+    const ley = parseFloat(document.getElementById("ley").value) || 0;
+    const factor = parseFloat(document.getElementById("factor").value) || 0;
+
+    // 31.1035 es fijo
+    const resultado =
+        (onza / 31.1035) *
+        (1 - ley / 100) *
+        factor;
+
+    document.getElementById("resultado").innerText =
+        resultado.toFixed(3);
+}
+
+// Calcula automáticamente al modificar cualquier campo
+document.getElementById("onza").addEventListener("input", calcular);
+document.getElementById("ley").addEventListener("input", calcular);
+document.getElementById("factor").addEventListener("input", calcular);
+
+calcular();
+
+</script>
+
+</body>
+</html>
+
